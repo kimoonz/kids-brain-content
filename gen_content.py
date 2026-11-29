@@ -67,6 +67,7 @@ def key_get():
     if not k:
         print('\n구글 AI Studio(aistudio.google.com) → Get API key 에서 만든 무료 키를 붙여 넣어 주세요.')
         print('(이 PC 의 content\\.gemini_key.txt 에만 저장되고 GitHub 에는 올라가지 않아요)')
+        if os.environ.get('CI'): sys.exit('GEMINI_API_KEY 비밀값이 없어요 (GitHub Settings → Secrets)')
         k = getpass.getpass('키: ').strip()
         if not k: sys.exit('키가 없어서 멈춰요.')
         open(KEYF, 'w', encoding='utf-8').write(k)
@@ -181,19 +182,20 @@ def main():
     rows = ''.join(f'<h3>{html.escape(SEC[s]["name"])}{"" if ag is None else " · " + ["8살", "11살"][ag]} ({len(v)}개)</h3><ol>' +
                    ''.join(f'<li>{html.escape(json.dumps(x, ensure_ascii=False))}</li>' for x in v) + '</ol>' for (s, ag), v in added.items())
     drop = ''.join(f'<li><b>{html.escape(l)}</b> {html.escape(t)} — {html.escape(r)}</li>' for l, t, r in dropped)
-    prev = os.path.join(HERE, '..', '새문제_미리보기.html')
+    prev = os.path.join(HERE, '..', '새문제_미리보기.html') if not os.environ.get('CI') else os.path.join(HERE, '.preview.html')
     open(prev, 'w', encoding='utf-8').write(f'<!doctype html><meta charset="utf-8"><title>새 문제 미리 보기</title><style>body{{font-family:"Malgun Gothic";max-width:900px;margin:auto;padding:16px;line-height:1.6}}li{{margin:4px 0}}.d{{color:#868e96;font-size:14px}}</style>'
                                          f'<h1>🆕 새 문제 미리 보기</h1><p>모델 {html.escape(", ".join(MODELS[:3]) or model)} · 요청 {reqs}번 · 넣을 문제 {sum(len(v) for v in added.values())}개</p>{rows}<h2>뺀 것 ({len(dropped)})</h2><ul class="d">{drop}</ul>')
     if not fake:
-        try: webbrowser.open('file:///' + os.path.abspath(prev).replace(os.sep, '/'))
-        except Exception: pass
+        if not os.environ.get('CI'):
+          try: webbrowser.open('file:///' + os.path.abspath(prev).replace(os.sep, '/'))
+          except Exception: pass
     json.dump({'model': model, 'added': [{'s': s_, 'ag': ag, 'items': v} for (s_, ag), v in added.items()]}, open(LAST, 'w', encoding='utf-8'), ensure_ascii=False)
     print(f'\n📄 미리 보기: {os.path.abspath(prev)}')
     if a.dry: print('(--dry: content.json 은 그대로. 이대로 넣으려면  py content\\gen_content.py --apply )'); return
     publish(c, added, model, ask=True)
 
 def publish(c, added, model, ask=True):
-    ans = 'y' if (not ask or os.environ.get('GEN_YES') == '1') else input('\n이 문제들을 넣고 GitHub 에 올릴까요? (y = 올리기 / 다른 키 = 취소): ').strip().lower()
+    ans = 'y' if (not ask or os.environ.get('GEN_YES') == '1' or os.environ.get('CI')) else input('\n이 문제들을 넣고 GitHub 에 올릴까요? (y = 올리기 / 다른 키 = 취소): ').strip().lower()
     if os.environ.get('GEN_YES') == '1': ans = 'y'
     if ans != 'y': print('취소했어요. content.json 은 그대로예요.'); return
     for (s, ag), v in added.items():
@@ -209,6 +211,9 @@ def publish(c, added, model, ask=True):
     subprocess.run(['git', '-C', HERE, 'add', 'content.json'])
     subprocess.run(['git', '-C', HERE, 'commit', '-q', '-m', f'content v{c["version"]}: 새 문제 {n}개 (gen_content.py, {model})'])
     p = subprocess.run(['git', '-C', HERE, 'push', '-q'], capture_output=True, text=True)
+    for f in ('content.json', 'app.json'):   # jsDelivr(두 번째 받는 주소) 캐시 비우기
+        try: urllib.request.urlopen('https://purge.jsdelivr.net/gh/kimoonz/kids-brain-content@main/' + f, timeout=20).read()
+        except Exception: pass
     print('✅ GitHub 에 올렸어요! 아이 앱은 다음에 켤 때 새 문제를 받아요.' if p.returncode == 0 else '⚠️ push 실패: ' + p.stderr[-300:])
 
 if __name__ == '__main__':

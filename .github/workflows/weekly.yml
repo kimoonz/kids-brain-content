@@ -1,0 +1,39 @@
+name: 매주 새 문제 만들기
+# 매주 월요일 오전 10시(한국 시간)에 구글 AI Studio 무료 키(Secrets: GEMINI_API_KEY)로 새 문제를 만들고,
+# AI 검토 + 앱과 같은 형식 검사(check.js)를 통과한 것만 content.json 에 넣어 올린다. 아이 앱은 다음에 켤 때 받아 감.
+# Actions 탭에서 'Run workflow' 로 언제든 손으로 돌릴 수도 있다.
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: weekly-gen
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 새 문제 만들기·검토·올리기
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CI: '1'
+          NO_PAUSE: '1'
+          PYTHONIOENCODING: utf-8
+        run: |
+          git config user.name "kids-brain-bot"
+          git config user.email "kids-brain-bot@users.noreply.github.com"
+          python gen_content.py --n 5
+      - name: 미리 보기 남기기
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: .preview.html
+          if-no-files-found: ignore
