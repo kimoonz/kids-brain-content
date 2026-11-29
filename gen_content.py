@@ -193,7 +193,7 @@ def main():
     publish(c, added, model, ask=True)
 
 def publish(c, added, model, ask=True):
-    ans = 'y' if not ask else input('\n이 문제들을 넣고 GitHub 에 올릴까요? (y = 올리기 / 다른 키 = 취소): ').strip().lower()
+    ans = 'y' if (not ask or os.environ.get('GEN_YES') == '1') else input('\n이 문제들을 넣고 GitHub 에 올릴까요? (y = 올리기 / 다른 키 = 취소): ').strip().lower()
     if os.environ.get('GEN_YES') == '1': ans = 'y'
     if ans != 'y': print('취소했어요. content.json 은 그대로예요.'); return
     for (s, ag), v in added.items():
