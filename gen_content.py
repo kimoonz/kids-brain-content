@@ -76,32 +76,38 @@ def call(url, body=None, key=''):
     req = urllib.request.Request(url, data=json.dumps(body).encode('utf-8') if body is not None else None,
                                  headers={'content-type': 'application/json', 'x-goog-api-key': key})
     try:
-        with urllib.request.urlopen(req, timeout=120) as r: return json.loads(r.read().decode('utf-8'))
+        with urllib.request.urlopen(req, timeout=150) as r: return json.loads(r.read().decode('utf-8'))
     except urllib.error.HTTPError as e:
         msg = e.read().decode('utf-8', 'replace')[:300]
         raise RuntimeError(f'HTTP {e.code}: {msg}')
 
-def pick_model(key):
+def pick_models(key):
+    """쓸 수 있는 무료 모델을 좋은 순서로 (바쁘면 다음 것으로 넘어간다)"""
     try:
         ms = [m['name'].split('/')[-1] for m in call(API + '/models?pageSize=200', key=key).get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
     except Exception as e:
-        print('  모델 목록을 못 받았어요:', e); ms = []
-    for p in PREFER:
-        if p in ms: return p
-    fl = [m for m in ms if 'flash' in m and 'gemini' in m]
-    return fl[0] if fl else ms[0] if ms else PREFER[-1]
+        print('  모델 목록을 못 받았어요:', str(e)[:120]); ms = []
+    order = [p for p in PREFER if p in ms] + [m for m in ms if m not in PREFER and 'gemini' in m and 'flash' in m and 'image' not in m and 'tts' not in m and 'live' not in m]
+    return order or PREFER[-2:]
 
-def gen(key, model, prompt, schema):
+MODELS = []   # 지금 쓸 순서. 바쁜(503)·한도(429)·시간 초과 모델은 뒤로 보낸다
+def gen(key, _model, prompt, schema):
     body = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
             'generationConfig': {'responseMimeType': 'application/json', 'responseSchema': schema, 'temperature': 0.9}}
-    for t in range(2):
+    last = None
+    for t in range(min(4, len(MODELS) + 1)):
+        m = MODELS[0]
         try:
-            j = call(f'{API}/models/{model}:generateContent', body, key)
+            j = call(f'{API}/models/{m}:generateContent', body, key)
             txt = j['candidates'][0]['content']['parts'][0]['text']
             return json.loads(txt)
         except Exception as e:
-            if t: raise
-            print('  다시 시도:', str(e)[:120]); time.sleep(3)
+            last = e; msg = str(e)
+            if any(x in msg for x in ('503', '429', 'timed out', '500', 'UNAVAILABLE', 'RESOURCE_EXHAUSTED')) and len(MODELS) > 1:
+                print(f'  ({m} 바쁨 → {MODELS[1]} 로 바꿔 다시)', end=' ', flush=True); MODELS.append(MODELS.pop(0))
+            else:
+                print('  다시 시도:', msg[:100], end=' ', flush=True); time.sleep(4)
+    raise last
 
 REVIEW_SCHEMA = S('ARRAY', items=S('OBJECT', properties={'i': INT, 'keep': S('BOOLEAN'), 'reason': STR}, required=['i', 'keep', 'reason']))
 
@@ -109,12 +115,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--n', type=int, default=6); ap.add_argument('--dry', action='store_true'); ap.add_argument('--only', default='')
     ap.add_argument('--fake', default='', help='시험용: 가짜 응답 JSON 파일 (API 안 씀)')
+    ap.add_argument('--apply', action='store_true', help='지난번 미리 보기 결과(.last_gen.json)를 그대로 넣고 올리기')
     a = ap.parse_args()
     c = json.load(open(CONTENT, encoding='utf-8'))
+    LAST = os.path.join(HERE, '.last_gen.json')
+    if a.apply:
+        if not os.path.exists(LAST): sys.exit('지난번 미리 보기 결과가 없어요. 먼저 그냥 실행해 주세요.')
+        lg = json.load(open(LAST, encoding='utf-8'))
+        return publish(c, {(x['s'], x['ag']): x['items'] for x in lg['added']}, lg.get('model', ''), ask=True)
     secs = [s for s in SEC if not a.only or s in a.only.split(',')]
     fake = json.load(open(a.fake, encoding='utf-8')) if a.fake else None
     key = '' if fake else key_get()
-    model = 'fake' if fake else pick_model(key)
+    if not fake: MODELS[:] = pick_models(key)
+    model = 'fake' if fake else MODELS[0]
     print(f'\n🤖 모델: {model} · 갈래: {", ".join(SEC[s]["name"] for s in secs)} · 갈래·나이마다 {a.n}개\n')
     added, dropped, reqs = {}, [], 0
     for s in secs:
@@ -124,7 +137,11 @@ def main():
         for ag in targets:
             cur = lists[ag] if ag is not None else lists
             have = set(d['key'](x) for x in cur)
-            sample = json.dumps(random.sample(cur, min(12, len(cur))), ensure_ascii=False)
+            if s == 'riddles':   # 농담(jokes)에 이미 있는 말장난도 중복으로 본다 (예: 천도복숭아, 킹콩)
+                core = lambda t: re.sub(r'[^가-힣A-Za-z0-9]', '', t)
+                jk = [core(j) for j in c.get('jokes', [])] + [core(r[1]) for r in cur]
+                have |= {'__ans__' + a for a in jk}
+            sample = json.dumps(random.sample(cur, min(12, len(cur))) + (random.sample(c.get('jokes', []), min(8, len(c.get('jokes', [])))) if s == 'riddles' else []), ensure_ascii=False)
             prompt = COMMON + '\n\n' + d['ask'].format(n=a.n, age=AGES[ag] if ag is not None else '') + f'\n\n이미 있는 문제 예시(이것과 겹치지 말 것): {sample}'
             label = d['name'] + ('' if ag is None else f' ({["8살", "11살"][ag]})')
             print(f'✏️  {label} 만드는 중…', end=' ', flush=True)
@@ -137,7 +154,10 @@ def main():
                 try: y = d['conv'](x)
                 except Exception: dropped.append((label, str(x)[:60], '형식이 맞지 않음')); continue
                 if not valid(s, y): dropped.append((label, str(y)[:60], '앱 형식 검사 탈락')); continue
-                if d['key'](y) in have or any(d['key'](y) == d['key'](z) for z in items): dropped.append((label, d['key'](y)[:60], '이미 있는 문제')); continue
+                dup = d['key'](y) in have or any(d['key'](y) == d['key'](z) for z in items)
+                if s == 'riddles' and not dup:
+                    ca = re.sub(r'[^가-힣A-Za-z0-9]', '', y[1]); dup = len(ca) >= 2 and any(ca in h[7:] for h in have if h.startswith('__ans__'))
+                if dup: dropped.append((label, d['key'](y)[:60], '이미 있는 문제')); continue
                 items.append(y)
             print(f'{len(items)}개 → 검토 중…', end=' ', flush=True)
             # AI 검토: 틀렸거나 애매하거나 아이에게 안 맞는 것 빼기
@@ -163,13 +183,18 @@ def main():
     drop = ''.join(f'<li><b>{html.escape(l)}</b> {html.escape(t)} — {html.escape(r)}</li>' for l, t, r in dropped)
     prev = os.path.join(HERE, '..', '새문제_미리보기.html')
     open(prev, 'w', encoding='utf-8').write(f'<!doctype html><meta charset="utf-8"><title>새 문제 미리 보기</title><style>body{{font-family:"Malgun Gothic";max-width:900px;margin:auto;padding:16px;line-height:1.6}}li{{margin:4px 0}}.d{{color:#868e96;font-size:14px}}</style>'
-                                         f'<h1>🆕 새 문제 미리 보기</h1><p>모델 {html.escape(model)} · 요청 {reqs}번 · 넣을 문제 {sum(len(v) for v in added.values())}개</p>{rows}<h2>뺀 것 ({len(dropped)})</h2><ul class="d">{drop}</ul>')
+                                         f'<h1>🆕 새 문제 미리 보기</h1><p>모델 {html.escape(", ".join(MODELS[:3]) or model)} · 요청 {reqs}번 · 넣을 문제 {sum(len(v) for v in added.values())}개</p>{rows}<h2>뺀 것 ({len(dropped)})</h2><ul class="d">{drop}</ul>')
     if not fake:
         try: webbrowser.open('file:///' + os.path.abspath(prev).replace(os.sep, '/'))
         except Exception: pass
+    json.dump({'model': model, 'added': [{'s': s_, 'ag': ag, 'items': v} for (s_, ag), v in added.items()]}, open(LAST, 'w', encoding='utf-8'), ensure_ascii=False)
     print(f'\n📄 미리 보기: {os.path.abspath(prev)}')
-    if a.dry: print('(--dry: content.json 은 그대로)'); return
-    ans = input('\n이 문제들을 넣고 GitHub 에 올릴까요? (y = 올리기 / 다른 키 = 취소): ').strip().lower()
+    if a.dry: print('(--dry: content.json 은 그대로. 이대로 넣으려면  py content\\gen_content.py --apply )'); return
+    publish(c, added, model, ask=True)
+
+def publish(c, added, model, ask=True):
+    ans = 'y' if not ask else input('\n이 문제들을 넣고 GitHub 에 올릴까요? (y = 올리기 / 다른 키 = 취소): ').strip().lower()
+    if os.environ.get('GEN_YES') == '1': ans = 'y'
     if ans != 'y': print('취소했어요. content.json 은 그대로예요.'); return
     for (s, ag), v in added.items():
         if ag is None: c[s] = c[s] + v
