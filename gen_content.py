@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(HERE, 'content.json')
 KEYF = os.path.join(HERE, '.gemini_key.txt')
 API = 'https://generativelanguage.googleapis.com/v1beta'
-PREFER = ['gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.0-flash']
+PREFER = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3-flash-preview', 'gemini-2.5-flash']   # 모델마다 하루 무료 한도가 따로라 여러 개를 돌려 씀
 AGES = ['8살(초등 2학년쯤)', '11살(초등 5학년쯤)']
 COMMON = ('너는 한국 초등학생용 학습 앱의 문제 출제자야. 받는 아이는 8살·11살 한국 아이. 조건: 맞춤법이 정확한 자연스러운 한국어, '
           '사실이 100% 맞을 것(애매하면 빼기), 폭력·무서운 내용·차별·브랜드·정치·종교 금지, 이모지는 쓰지 말 것, 글자 < > & 금지. '
@@ -88,27 +88,34 @@ def pick_models(key):
         ms = [m['name'].split('/')[-1] for m in call(API + '/models?pageSize=200', key=key).get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
     except Exception as e:
         print('  모델 목록을 못 받았어요:', str(e)[:120]); ms = []
-    order = [p for p in PREFER if p in ms] + [m for m in ms if m not in PREFER and 'gemini' in m and 'flash' in m and 'image' not in m and 'tts' not in m and 'live' not in m]
+    order = [p for p in PREFER if p in ms] + [m for m in ms if m not in PREFER and 'gemini' in m and 'flash' in m and not any(x in m for x in ('image', 'tts', 'live', 'lite', 'omni', 'audio'))]
     return order or PREFER[-2:]
 
 MODELS = []   # 지금 쓸 순서. 바쁜(503)·한도(429)·시간 초과 모델은 뒤로 보낸다
 def gen(key, _model, prompt, schema):
     body = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
             'generationConfig': {'responseMimeType': 'application/json', 'responseSchema': schema, 'temperature': 0.9}}
-    last = None
-    for t in range(min(4, len(MODELS) + 1)):
-        m = MODELS[0]
+    # 바쁘면(503·429·시간 초과) 다음 모델로, 모두 한 바퀴 바쁘면 잠깐 쉬었다 다시. 없는 모델(404)·안 되는 모델(400)은 목록에서 뺀다
+    last, tried, waits = None, 0, 0
+    while MODELS and tried < 12:
+        m = MODELS[0]; tried += 1
         try:
             j = call(f'{API}/models/{m}:generateContent', body, key)
             txt = j['candidates'][0]['content']['parts'][0]['text']
             return json.loads(txt)
         except Exception as e:
             last = e; msg = str(e)
-            if any(x in msg for x in ('503', '429', 'timed out', '500', 'UNAVAILABLE', 'RESOURCE_EXHAUSTED')) and len(MODELS) > 1:
-                print(f'  ({m} 바쁨 → {MODELS[1]} 로 바꿔 다시)', end=' ', flush=True); MODELS.append(MODELS.pop(0))
+            if 'HTTP 404' in msg or ('HTTP 400' in msg and 'not supported' in msg.lower()):
+                print(f'  ({m} 없음 → 목록에서 뺌)', end=' ', flush=True); MODELS.pop(0)
+            elif any(x in msg for x in ('503', '429', 'timed out', '500', 'UNAVAILABLE', 'RESOURCE_EXHAUSTED')):
+                MODELS.append(MODELS.pop(0))
+                if tried % max(1, len(MODELS)) == 0:
+                    waits += 1; print(f'  (모두 바쁨 → {20 * waits}초 쉬고 다시)', end=' ', flush=True); time.sleep(20 * waits)
+                else:
+                    print(f'  ({m} 바쁨 → {MODELS[0]})', end=' ', flush=True)
             else:
                 print('  다시 시도:', msg[:100], end=' ', flush=True); time.sleep(4)
-    raise last
+    raise last or RuntimeError('쓸 수 있는 모델이 없어요')
 
 REVIEW_SCHEMA = S('ARRAY', items=S('OBJECT', properties={'i': INT, 'keep': S('BOOLEAN'), 'reason': STR}, required=['i', 'keep', 'reason']))
 
