@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "note": "똑똑 놀이터 문제·낱말. 고친 뒤에는 version 숫자를 1 올려야 앱이 받아 간다. 설명은 README.md (v2: OX·낱말 대폭 추가)",
   "ox": [
     [
@@ -442,6 +442,16 @@
         "모든 나무는 겨울에도 잎이 떨어지지 않는다.",
         0,
         "단풍나무처럼 가을에 잎을 떨어뜨리는 나무도 있어요."
+      ],
+      [
+        "사과는 땅속에서 자라는 채소이다.",
+        0,
+        "사과는 나무에서 열리는 과일이에요."
+      ],
+      [
+        "식물은 햇빛이 없어도 아주 잘 자란다.",
+        0,
+        "식물이 잘 자라려면 햇빛과 물이 필요해요."
       ]
     ],
     [
@@ -894,6 +904,31 @@
         "식용유는 물보다 무게가 무거워서 물 아래로 가라앉는다.",
         0,
         "식용유는 물보다 가벼워서 물 위에 떠요."
+      ],
+      [
+        "태양계 행성 중에서 가장 크기가 큰 행성은 목성이다.",
+        1,
+        "목성은 지구보다 지름이 약 11배나 큰 행성이에요."
+      ],
+      [
+        "소금은 물에 녹으면 사라지기 때문에 무게가 가벼워진다.",
+        0,
+        "소금이 녹아도 물속에 그대로 남아 무게는 변하지 않아요."
+      ],
+      [
+        "우리 몸의 심장은 가슴 중앙에서 약간 오른쪽에 있다.",
+        0,
+        "심장은 가슴 중앙에서 약간 왼쪽 부분에 위치해요."
+      ],
+      [
+        "식물은 햇빛을 받아 스스로 양분을 만드는 광합성을 한다.",
+        1,
+        "식물은 잎에서 햇빛을 이용해 필요한 양분을 직접 만들어요."
+      ],
+      [
+        "달은 스스로 빛을 내는 별이라서 밤에 밝게 보인다.",
+        0,
+        "달은 스스로 빛을 내지 못하고 태양 빛을 반사하는 거예요."
       ]
     ]
   ],
@@ -1849,6 +1884,46 @@
           "rides",
           "bicycle"
         ]
+      ],
+      [
+        "I want some orange juice.",
+        "나는 오렌지 주스를 조금 원해요.",
+        [
+          "wants",
+          "any"
+        ]
+      ],
+      [
+        "Where is the post office?",
+        "우체국이 어디에 있나요?",
+        [
+          "are",
+          "there"
+        ]
+      ],
+      [
+        "The sun is very bright today.",
+        "오늘은 태양이 매우 밝아요.",
+        [
+          "are",
+          "brights"
+        ]
+      ],
+      [
+        "We play soccer after school.",
+        "우리는 방과 후에 축구를 해요.",
+        [
+          "plays",
+          "to"
+        ]
+      ],
+      [
+        "Wash your hands before lunch.",
+        "점심 먹기 전에 손을 씻으세요.",
+        [
+          "Washes",
+          "behind"
+        ]
       ]
     ],
     [
@@ -2058,6 +2133,46 @@
         [
           "does",
           "while"
+        ]
+      ],
+      [
+        "I want to be a scientist when I grow up.",
+        "나는 커서 과학자가 되고 싶어요.",
+        [
+          "being",
+          "grows"
+        ]
+      ],
+      [
+        "We should turn off the lights to save energy.",
+        "우리는 에너지를 절약하기 위해 전등을 꺼야 해요.",
+        [
+          "turning",
+          "saves"
+        ]
+      ],
+      [
+        "Have you ever seen a shooting star at night?",
+        "밤에 별똥별을 본 적이 있나요?",
+        [
+          "saw",
+          "are"
+        ]
+      ],
+      [
+        "My friend is very good at playing the violin.",
+        "내 친구는 바이올린 연주를 아주 잘해요.",
+        [
+          "well",
+          "plays"
+        ]
+      ],
+      [
+        "I always wash my hands after coming back home.",
+        "나는 집에 돌아온 후에 항상 손을 씻어요.",
+        [
+          "washing",
+          "comes"
         ]
       ]
     ]
@@ -2303,6 +2418,56 @@
           "eyes"
         ],
         "개는 기쁠 때 꼬리를 흔들어요."
+      ],
+      [
+        "The grass is ___ in the spring.",
+        "green",
+        [
+          "purple",
+          "orange",
+          "blue"
+        ],
+        "봄에는 풀이 초록색이에요."
+      ],
+      [
+        "A cow gives us ___ to drink.",
+        "milk",
+        [
+          "juice",
+          "water",
+          "bread"
+        ],
+        "소는 우리에게 마실 우유를 줘요."
+      ],
+      [
+        "I use a ___ to eat soup.",
+        "spoon",
+        [
+          "fork",
+          "knife",
+          "pen"
+        ],
+        "나는 수프를 먹을 때 숟가락을 사용해요."
+      ],
+      [
+        "Birds have ___ to fly in the sky.",
+        "wings",
+        [
+          "hands",
+          "noses",
+          "ears"
+        ],
+        "새들은 하늘을 날기 위해 날개가 있어요."
+      ],
+      [
+        "Wash your face with ___ and water.",
+        "soap",
+        [
+          "milk",
+          "juice",
+          "sugar"
+        ],
+        "비누와 물로 얼굴을 씻으세요."
       ]
     ],
     [
@@ -2565,6 +2730,56 @@
           "traffic"
         ],
         "많은 책을 읽는 것은 지식을 넓히는 데 도움이 돼요."
+      ],
+      [
+        "I am very ___ in learning how to play the guitar.",
+        "interested",
+        [
+          "bored",
+          "afraid",
+          "tired"
+        ],
+        "나는 기타 연주법을 배우는 것에 매우 관심이 있어."
+      ],
+      [
+        "We must protect the ___ to keep our planet clean.",
+        "environment",
+        [
+          "factory",
+          "furniture",
+          "station"
+        ],
+        "지구를 깨끗하게 유지하기 위해 우리는 환경을 보호해야 해."
+      ],
+      [
+        "You should always keep your ___ if you want others to trust you.",
+        "promise",
+        [
+          "snack",
+          "wallet",
+          "homework"
+        ],
+        "다른 사람들이 너를 믿게 하고 싶다면 항상 약속을 지켜야 해."
+      ],
+      [
+        "Plants need water and ___ to grow well.",
+        "sunlight",
+        [
+          "sugar",
+          "music",
+          "shoes"
+        ],
+        "식물이 잘 자라기 위해서는 물과 햇빛이 필요해."
+      ],
+      [
+        "The library is a place where you can ___ many different books.",
+        "borrow",
+        [
+          "cook",
+          "sell",
+          "wash"
+        ],
+        "도서관은 많은 다양한 책을 빌릴 수 있는 곳이야."
       ]
     ]
   ],
@@ -2933,6 +3148,56 @@
         ],
         0,
         "나(I)를 나타낼 때는 be동사 am을 써요."
+      ],
+      [
+        "We ___ to the park last Sunday.",
+        [
+          "go",
+          "goes",
+          "went"
+        ],
+        2,
+        "지난 일(과거)은 go 대신 went를 써요."
+      ],
+      [
+        "My mom ___ an apple every day.",
+        [
+          "eat",
+          "eats",
+          "eating"
+        ],
+        1,
+        "He나 She 뒤의 동사에는 s를 붙여요."
+      ],
+      [
+        "I have three ___ at home.",
+        [
+          "brush",
+          "brushes",
+          "brushs"
+        ],
+        1,
+        "sh로 끝나는 말 뒤에는 es를 붙여요."
+      ],
+      [
+        "You ___ a very kind person.",
+        [
+          "am",
+          "is",
+          "are"
+        ],
+        2,
+        "You와 함께 쓰는 be동사는 are예요."
+      ],
+      [
+        "These ___ my favorite toys.",
+        [
+          "is",
+          "are",
+          "am"
+        ],
+        1,
+        "여러 개를 가리킬 때는 are를 써요."
       ]
     ],
     [
@@ -3275,6 +3540,16 @@
         ],
         1,
         "특정한 날짜나 요일 앞에는 전치사 on을 씁니다."
+      ],
+      [
+        "I usually wake up ___ 7 o'clock.",
+        [
+          "at",
+          "on",
+          "in"
+        ],
+        0,
+        "시각(몇 시) 앞에는 전치사 at을 씁니다."
       ]
     ]
   ],
@@ -3990,6 +4265,18 @@
     [
       "별이 맛없는 걸 먹으면 하는 말은?",
       "별로야… ⭐"
+    ],
+    [
+      "신하가 왕에게 공을 던지며 하는 말은?",
+      "송구하옵니다"
+    ],
+    [
+      "자동차를 발로 살짝 차면 무엇이 될까?",
+      "카톡"
+    ],
+    [
+      "오이가 땅에 묻히면 무엇이 될까?",
+      "오이무침"
     ]
   ]
 }
