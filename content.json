@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "note": "똑똑 놀이터 문제·낱말. 고친 뒤에는 version 숫자를 1 올려야 앱이 받아 간다. 설명은 README.md (v2: OX·낱말 대폭 추가)",
   "ox": [
     [
@@ -452,6 +452,31 @@
         "식물은 햇빛이 없어도 아주 잘 자란다.",
         0,
         "식물이 잘 자라려면 햇빛과 물이 필요해요."
+      ],
+      [
+        "달팽이는 몸 안에 뼈가 없다.",
+        1,
+        "달팽이는 뼈가 없고 몸이 말랑말랑한 동물이에요."
+      ],
+      [
+        "물고기는 사람처럼 허파로 숨을 쉰다.",
+        0,
+        "물고기는 허파가 아니라 아가미로 숨을 쉬어요."
+      ],
+      [
+        "자석은 철로 만들어진 물건을 끌어당긴다.",
+        1,
+        "자석은 가위나 못 같은 철 물건을 붙이는 힘이 있어요."
+      ],
+      [
+        "해는 아침에 서쪽에서 떠서 저녁에 동쪽으로 진다.",
+        0,
+        "해는 아침에 동쪽에서 떠서 저녁에 서쪽으로 진답니다."
+      ],
+      [
+        "선풍기를 틀면 방 안의 온도가 실제로 낮아진다.",
+        0,
+        "선풍기는 바람을 일으킬 뿐 방 전체 온도를 낮추지는 못해요."
       ]
     ],
     [
@@ -929,6 +954,31 @@
         "달은 스스로 빛을 내는 별이라서 밤에 밝게 보인다.",
         0,
         "달은 스스로 빛을 내지 못하고 태양 빛을 반사하는 거예요."
+      ],
+      [
+        "곤충은 몸이 머리, 가슴, 배의 세 부분으로 나누어진다.",
+        1,
+        "개미나 나비 같은 곤충은 몸이 머리, 가슴, 배로 나누어져요."
+      ],
+      [
+        "사람의 심장은 보통 자신의 주먹 크기와 비슷하다.",
+        1,
+        "사람의 심장은 자기 주먹 크기와 비슷해요."
+      ],
+      [
+        "달은 스스로 빛을 내어 밤하늘에서 반짝인다.",
+        0,
+        "달은 스스로 빛을 내지 못하고 햇빛을 반사해요."
+      ],
+      [
+        "자석은 같은 극끼리 서로 끌어당긴다.",
+        0,
+        "자석의 같은 극끼리는 밀어내고 다른 극끼리 당겨요."
+      ],
+      [
+        "북극곰의 털 속 피부 색깔은 검은색이다.",
+        1,
+        "북극곰의 피부는 검은색이라 햇빛의 열을 잘 흡수해요."
       ]
     ]
   ],
@@ -2174,6 +2224,38 @@
           "washing",
           "comes"
         ]
+      ],
+      [
+        "My brother enjoys playing basketball after school every day.",
+        "내 남동생은 매일 방과 후에 농구하는 것을 즐겨요.",
+        [
+          "enjoy",
+          "plays"
+        ]
+      ],
+      [
+        "This book is more interesting than that movie.",
+        "이 책은 저 영화보다 더 재미있어요.",
+        [
+          "most",
+          "then"
+        ]
+      ],
+      [
+        "You should turn off the light before leaving the room.",
+        "방을 나가기 전에 전등을 꺼야 해요.",
+        [
+          "turned",
+          "leaves"
+        ]
+      ],
+      [
+        "What time do you usually go to bed on weekends?",
+        "주말에는 보통 몇 시에 잠자리에 드나요?",
+        [
+          "does",
+          "usual"
+        ]
       ]
     ]
   ],
@@ -2468,6 +2550,36 @@
           "sugar"
         ],
         "비누와 물로 얼굴을 씻으세요."
+      ],
+      [
+        "Birds use their ___ to fly in the sky.",
+        "wings",
+        [
+          "legs",
+          "eyes",
+          "teeth"
+        ],
+        "새들은 하늘을 날기 위해 날개를 사용해요."
+      ],
+      [
+        "Rabbits like to eat orange ___.",
+        "carrots",
+        [
+          "bananas",
+          "grapes",
+          "lemons"
+        ],
+        "토끼는 주황색 당근을 먹는 것을 좋아해요."
+      ],
+      [
+        "We put books in our school ___.",
+        "bag",
+        [
+          "cup",
+          "hat",
+          "shoe"
+        ],
+        "우리는 책가방에 책을 넣어요."
       ]
     ],
     [
@@ -2780,6 +2892,56 @@
           "wash"
         ],
         "도서관은 많은 다양한 책을 빌릴 수 있는 곳이야."
+      ],
+      [
+        "We should turn off the lights to save ___.",
+        "electricity",
+        [
+          "furniture",
+          "space",
+          "sound"
+        ],
+        "전기를 아끼기 위해 우리는 전등을 꺼야 해요."
+      ],
+      [
+        "If you do not know the word, look it up in the ___.",
+        "dictionary",
+        [
+          "calendar",
+          "envelope",
+          "mirror"
+        ],
+        "단어를 모르면 사전에서 찾아보세요."
+      ],
+      [
+        "It is important to eat a healthy ___ every day to stay strong.",
+        "diet",
+        [
+          "habit",
+          "hobby",
+          "dream"
+        ],
+        "건강을 유지하려면 매일 건강한 식단을 먹는 것이 중요해요."
+      ],
+      [
+        "Running and swimming help make our ___ strong.",
+        "muscles",
+        [
+          "clothes",
+          "feelings",
+          "voices"
+        ],
+        "달리기와 수영은 우리 근육을 강하게 만드는 데 도움을 줘요."
+      ],
+      [
+        "Scientists use a ___ to look at very small things.",
+        "microscope",
+        [
+          "telescope",
+          "camera",
+          "clock"
+        ],
+        "과학자들은 아주 작은 것들을 관찰하기 위해 현미경을 사용해요."
       ]
     ]
   ],
@@ -3198,6 +3360,56 @@
         ],
         1,
         "여러 개를 가리킬 때는 are를 써요."
+      ],
+      [
+        "I ___ to the park yesterday.",
+        [
+          "go",
+          "went",
+          "going"
+        ],
+        1,
+        "어제 일어난 일에는 과거형 went를 써요."
+      ],
+      [
+        "I have two ___ in my bag.",
+        [
+          "book",
+          "books",
+          "bookes"
+        ],
+        1,
+        "두 개 이상일 때는 명사 뒤에 -s를 붙여요."
+      ],
+      [
+        "I ___ happy to meet you.",
+        [
+          "am",
+          "is",
+          "are"
+        ],
+        0,
+        "주어가 I일 때는 be동사 am을 써요."
+      ],
+      [
+        "The dog ___ very fast.",
+        [
+          "run",
+          "runs",
+          "running"
+        ],
+        1,
+        "주어가 하나일 때는 동사 뒤에 -s를 붙여요."
+      ],
+      [
+        "This is ___ cute cat.",
+        [
+          "I",
+          "my",
+          "me"
+        ],
+        1,
+        "나의라는 뜻을 나타낼 때는 my를 써요."
       ]
     ],
     [
@@ -3550,6 +3762,46 @@
         ],
         0,
         "시각(몇 시) 앞에는 전치사 at을 씁니다."
+      ],
+      [
+        "Mount Everest is the ___ mountain in the world.",
+        [
+          "high",
+          "higher",
+          "highest"
+        ],
+        2,
+        "가장 ~한(최상급) 표현은 the + -est를 써요."
+      ],
+      [
+        "My birthday is ___ March 15th.",
+        [
+          "at",
+          "in",
+          "on"
+        ],
+        2,
+        "특정한 날짜나 요일 앞에는 전치사 on을 써요."
+      ],
+      [
+        "I want to ___ how to swim this summer.",
+        [
+          "learn",
+          "learning",
+          "learned"
+        ],
+        0,
+        "want 뒤에는 to + 동사원형을 써요."
+      ],
+      [
+        "You ___ touch the paintings in the museum.",
+        [
+          "must not",
+          "don't have to",
+          "can"
+        ],
+        0,
+        "~해서는 안 된다(금지)는 must not을 써요."
       ]
     ]
   ],
