@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "note": "똑똑 놀이터 문제·낱말. 고친 뒤에는 version 숫자를 1 올려야 앱이 받아 간다. 설명은 README.md (v2: OX·낱말 대폭 추가)",
   "ox": [
     [
@@ -477,6 +477,31 @@
         "선풍기를 틀면 방 안의 온도가 실제로 낮아진다.",
         0,
         "선풍기는 바람을 일으킬 뿐 방 전체 온도를 낮추지는 못해요."
+      ],
+      [
+        "올챙이가 자라면 개구리가 된다.",
+        1,
+        "올챙이는 다리가 자라고 꼬리가 없어지며 개구리가 돼요."
+      ],
+      [
+        "거미는 다리가 여섯 개이다.",
+        0,
+        "거미는 곤충이 아니라서 다리가 여덟 개예요."
+      ],
+      [
+        "달은 매일 밤 똑같은 동그란 모양으로 보인다.",
+        0,
+        "달은 날마다 보이는 모양이 조금씩 바뀐답니다."
+      ],
+      [
+        "고래는 물속에 살지만 새끼를 낳아 키운다.",
+        1,
+        "고래는 물고기가 아니라서 알 대신 새끼를 낳아 젖을 먹여요."
+      ],
+      [
+        "심장은 우리가 잠을 잘 때도 계속 뛴다.",
+        1,
+        "심장은 자는 동안에도 온몸에 피를 보내기 위해 쉬지 않고 뛰어요."
       ]
     ],
     [
@@ -979,6 +1004,31 @@
         "북극곰의 털 속 피부 색깔은 검은색이다.",
         1,
         "북극곰의 피부는 검은색이라 햇빛의 열을 잘 흡수해요."
+      ],
+      [
+        "식물이 잎을 통해 물을 기체 상태로 배출하는 현상을 증산 작용이라고 한다.",
+        1,
+        "잎의 기공을 통해 물이 수증기 형태로 나가는 현상이에요."
+      ],
+      [
+        "레몬즙이나 식초는 대표적인 염기성 용액이다.",
+        0,
+        "레몬즙과 식초는 신맛이 나는 대표적인 산성 용액이에요."
+      ],
+      [
+        "물은 얼어서 얼음이 되면 부피가 늘어난다.",
+        1,
+        "대부분의 물질과 달리 물은 얼면 부피가 커져요."
+      ],
+      [
+        "태양계에서 크기가 가장 큰 행성은 지구이다.",
+        0,
+        "태양계에서 가장 큰 행성은 목성이에요."
+      ],
+      [
+        "따뜻한 공기는 위로 올라가고 차가운 공기는 아래로 내려온다.",
+        1,
+        "공기가 따뜻해지면 가벼워져서 위로 올라가는 성질이 있어요."
       ]
     ]
   ],
@@ -1974,6 +2024,14 @@
           "Washes",
           "behind"
         ]
+      ],
+      [
+        "They play soccer after school.",
+        "그들은 방과 후에 축구를 해요.",
+        [
+          "plays",
+          "playing"
+        ]
       ]
     ],
     [
@@ -2255,6 +2313,30 @@
         [
           "does",
           "usual"
+        ]
+      ],
+      [
+        "My sister bought a cute teddy bear yesterday afternoon.",
+        "내 여동생은 어제 오후에 귀여운 곰 인형을 샀어요.",
+        [
+          "buy",
+          "bears"
+        ]
+      ],
+      [
+        "They are planning to visit their grandparents this weekend.",
+        "그들은 이번 주말에 조부모님을 방문할 계획이에요.",
+        [
+          "visits",
+          "grandparent"
+        ]
+      ],
+      [
+        "She usually drinks warm milk before going to sleep.",
+        "그녀는 보통 자러 가기 전에 따뜻한 우유를 마셔요.",
+        [
+          "drink",
+          "slept"
         ]
       ]
     ]
@@ -2580,6 +2662,46 @@
           "shoe"
         ],
         "우리는 책가방에 책을 넣어요."
+      ],
+      [
+        "I wash my ___ before eating dinner.",
+        "hands",
+        [
+          "shoes",
+          "books",
+          "chairs"
+        ],
+        "나는 저녁을 먹기 전에 손을 씻어요."
+      ],
+      [
+        "A monkey likes to eat ___.",
+        "bananas",
+        [
+          "carrots",
+          "bicycles",
+          "clocks"
+        ],
+        "원숭이는 바나나를 먹는 것을 좋아해요."
+      ],
+      [
+        "I put on my ___ when it is cold outside.",
+        "coat",
+        [
+          "ring",
+          "pencil",
+          "glass"
+        ],
+        "밖이 추울 때 나는 코트를 입어요."
+      ],
+      [
+        "A fish can ___ in the water.",
+        "swim",
+        [
+          "fly",
+          "walk",
+          "dance"
+        ],
+        "물고기는 물속에서 헤엄칠 수 있어요."
       ]
     ],
     [
@@ -2942,6 +3064,56 @@
           "clock"
         ],
         "과학자들은 아주 작은 것들을 관찰하기 위해 현미경을 사용해요."
+      ],
+      [
+        "I borrowed an interesting book from the ___ yesterday.",
+        "library",
+        [
+          "kitchen",
+          "hospital",
+          "bakery"
+        ],
+        "나는 어제 도서관에서 재미있는 책을 빌렸어요."
+      ],
+      [
+        "The sun rises in the ___ and sets in the west.",
+        "east",
+        [
+          "north",
+          "south",
+          "center"
+        ],
+        "태양은 동쪽에서 뜨고 서쪽으로 집니다."
+      ],
+      [
+        "Water turns into ___ when it freezes.",
+        "ice",
+        [
+          "steam",
+          "oil",
+          "gas"
+        ],
+        "물이 얼면 얼음이 됩니다."
+      ],
+      [
+        "She exercised every day to stay ___ and healthy.",
+        "fit",
+        [
+          "sick",
+          "tired",
+          "lazy"
+        ],
+        "그녀는 건강하고 튼튼하게 지내기 위해 매일 운동했어요."
+      ],
+      [
+        "He used a ___ to measure the length of his desk.",
+        "ruler",
+        [
+          "mirror",
+          "pillow",
+          "clock"
+        ],
+        "그는 책상의 길이를 재기 위해 자를 사용했어요."
       ]
     ]
   ],
@@ -3410,6 +3582,36 @@
         ],
         1,
         "나의라는 뜻을 나타낼 때는 my를 써요."
+      ],
+      [
+        "We ___ happy today.",
+        [
+          "am",
+          "is",
+          "are"
+        ],
+        2,
+        "주어가 We일 때는 are를 써요."
+      ],
+      [
+        "I ate two ___ for breakfast.",
+        [
+          "apple",
+          "apples",
+          "appled"
+        ],
+        1,
+        "두 개 이상일 때는 뒤에 -s를 붙여요."
+      ],
+      [
+        "We ___ a movie last night.",
+        [
+          "watch",
+          "watched",
+          "watching"
+        ],
+        1,
+        "지난밤 일은 과거형 watched를 써요."
       ]
     ],
     [
@@ -3802,6 +4004,46 @@
         ],
         0,
         "~해서는 안 된다(금지)는 must not을 써요."
+      ],
+      [
+        "She wants ___ a doctor in the future.",
+        [
+          "become",
+          "to become",
+          "becoming"
+        ],
+        1,
+        "want 뒤에는 to부정사(to+동사원형)를 써요."
+      ],
+      [
+        "Jupiter is the ___ planet in our solar system.",
+        [
+          "large",
+          "larger",
+          "largest"
+        ],
+        2,
+        "셋 이상 중 가장 ~한 것은 최상급(-est)을 써요."
+      ],
+      [
+        "We are interested ___ learning new languages.",
+        [
+          "in",
+          "at",
+          "on"
+        ],
+        0,
+        "~에 관심이 있다는 be interested in을 써요."
+      ],
+      [
+        "He has lived in Seoul ___ five years.",
+        [
+          "for",
+          "since",
+          "during"
+        ],
+        0,
+        "숫자 기간 앞에는 for (~동안)를 써요."
       ]
     ]
   ],
@@ -4529,6 +4771,10 @@
     [
       "오이가 땅에 묻히면 무엇이 될까?",
       "오이무침"
+    ],
+    [
+      "초등학생들이 가장 살고 싶어 하는 동네 이름은?",
+      "방학동"
     ]
   ]
 }
