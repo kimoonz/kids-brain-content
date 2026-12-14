@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "note": "똑똑 놀이터 문제·낱말. 고친 뒤에는 version 숫자를 1 올려야 앱이 받아 간다. 설명은 README.md (v2: OX·낱말 대폭 추가)",
   "ox": [
     [
@@ -502,6 +502,26 @@
         "심장은 우리가 잠을 잘 때도 계속 뛴다.",
         1,
         "심장은 자는 동안에도 온몸에 피를 보내기 위해 쉬지 않고 뛰어요."
+      ],
+      [
+        "별은 밤에만 하늘에 떠 있다.",
+        0,
+        "낮에도 별이 떠 있지만 햇빛이 밝아서 보이지 않아요."
+      ],
+      [
+        "나무는 잎을 통해 숨을 쉰다.",
+        1,
+        "나무도 우리처럼 공기를 마시고 내뱉으며 숨을 쉬어요."
+      ],
+      [
+        "자석은 쇠로 만든 물건을 끌어당긴다.",
+        1,
+        "자석은 철이 들어 있는 물건을 붙게 하는 힘이 있어요."
+      ],
+      [
+        "우리 몸속의 뼈는 어른이 될 때까지 계속 자란다.",
+        1,
+        "키가 크는 것과 함께 몸속의 뼈도 크고 튼튼해져요."
       ]
     ],
     [
@@ -1029,6 +1049,26 @@
         "따뜻한 공기는 위로 올라가고 차가운 공기는 아래로 내려온다.",
         1,
         "공기가 따뜻해지면 가벼워져서 위로 올라가는 성질이 있어요."
+      ],
+      [
+        "식물이 빛을 받아 양분을 만드는 과정을 광합성이라고 한다.",
+        1,
+        "식물은 잎에서 햇빛을 이용해 스스로 양분을 만들어요."
+      ],
+      [
+        "소리는 공기가 전혀 없는 우주 공간에서도 잘 들린다.",
+        0,
+        "소리는 공기 같은 물질이 흔들려야 전달될 수 있어요."
+      ],
+      [
+        "철이 녹스는 현상은 산소나 물과 상관없이 일어난다.",
+        0,
+        "철은 공기 중의 산소와 물을 만나면 녹이 슬어요."
+      ],
+      [
+        "더운 공기는 가벼워서 위로 올라가고 찬 공기는 아래로 내려온다.",
+        1,
+        "온도가 높은 공기는 부피가 커지고 가벼워져 위로 떠요."
       ]
     ]
   ],
@@ -2032,6 +2072,38 @@
           "plays",
           "playing"
         ]
+      ],
+      [
+        "I brush my teeth every morning.",
+        "나는 매일 아침 양치를 해요.",
+        [
+          "brushes",
+          "at"
+        ]
+      ],
+      [
+        "The yellow sun is very bright.",
+        "노란 태양이 매우 밝아요.",
+        [
+          "suns",
+          "brightly"
+        ]
+      ],
+      [
+        "A bird can fly in the sky.",
+        "새는 하늘을 날 수 있어요.",
+        [
+          "flies",
+          "to"
+        ]
+      ],
+      [
+        "I like to eat sweet grapes.",
+        "나는 달콤한 포도를 먹는 것을 좋아해요.",
+        [
+          "eats",
+          "sweetly"
+        ]
       ]
     ],
     [
@@ -2702,6 +2774,56 @@
           "dance"
         ],
         "물고기는 물속에서 헤엄칠 수 있어요."
+      ],
+      [
+        "It is raining outside, so take an ___.",
+        "umbrella",
+        [
+          "apple",
+          "eraser",
+          "onion"
+        ],
+        "밖에 비가 오고 있으니 우산을 챙기렴."
+      ],
+      [
+        "I brush my ___ after eating meals.",
+        "teeth",
+        [
+          "shoes",
+          "desks",
+          "chairs"
+        ],
+        "나는 밥을 먹은 후에 이를 닦아요."
+      ],
+      [
+        "Ice cream is very ___ and sweet.",
+        "cold",
+        [
+          "hot",
+          "spicy",
+          "heavy"
+        ],
+        "아이스크림은 매우 차갑고 달콤해요."
+      ],
+      [
+        "We can see the moon and stars at ___.",
+        "night",
+        [
+          "noon",
+          "lunch",
+          "morning"
+        ],
+        "우리는 밤에 달과 별을 볼 수 있어요."
+      ],
+      [
+        "The dog wags its ___ when it is happy.",
+        "tail",
+        [
+          "nose",
+          "spoon",
+          "sock"
+        ],
+        "개는 기쁠 때 꼬리를 흔들어요."
       ]
     ],
     [
@@ -3114,6 +3236,56 @@
           "clock"
         ],
         "그는 책상의 길이를 재기 위해 자를 사용했어요."
+      ],
+      [
+        "It is important to be ___ to older people.",
+        "polite",
+        [
+          "rude",
+          "angry",
+          "careless"
+        ],
+        "어른들에게 예의를 지키는 것은 중요해요."
+      ],
+      [
+        "You should ___ your shoes before entering the house.",
+        "remove",
+        [
+          "wear",
+          "wash",
+          "buy"
+        ],
+        "집에 들어가기 전에 신발을 벗어야 해요."
+      ],
+      [
+        "She takes a walk in the park every morning to stay ___.",
+        "healthy",
+        [
+          "sick",
+          "tired",
+          "sleepy"
+        ],
+        "그녀는 건강을 유지하기 위해 매일 아침 공원을 산책해요."
+      ],
+      [
+        "I forgot to bring my umbrella, so I got completely ___.",
+        "wet",
+        [
+          "dry",
+          "warm",
+          "clean"
+        ],
+        "우산을 가져오는 것을 잊어버려서 흠뻑 젖었어요."
+      ],
+      [
+        "Practice every day if you want to ___ your English skills.",
+        "improve",
+        [
+          "forget",
+          "destroy",
+          "hide"
+        ],
+        "영어 실력을 향상시키고 싶다면 매일 연습하세요."
       ]
     ]
   ],
@@ -3612,6 +3784,46 @@
         ],
         1,
         "지난밤 일은 과거형 watched를 써요."
+      ],
+      [
+        "I have two ___.",
+        [
+          "book",
+          "books",
+          "bookes"
+        ],
+        1,
+        "물건이 여러 개면 뒤에 -s를 붙여요."
+      ],
+      [
+        "She ___ a teacher.",
+        [
+          "am",
+          "is",
+          "are"
+        ],
+        1,
+        "She와 어울리는 be동사는 is예요."
+      ],
+      [
+        "I ___ an apple this morning.",
+        [
+          "eat",
+          "eats",
+          "ate"
+        ],
+        2,
+        "이미 지난 일은 과거형 ate를 써요."
+      ],
+      [
+        "My ___ are very cold.",
+        [
+          "foot",
+          "foots",
+          "feet"
+        ],
+        2,
+        "foot의 복수형은 feet이에요."
       ]
     ],
     [
@@ -4044,6 +4256,16 @@
         ],
         0,
         "숫자 기간 앞에는 for (~동안)를 써요."
+      ],
+      [
+        "School starts ___ March in Korea.",
+        [
+          "at",
+          "on",
+          "in"
+        ],
+        2,
+        "월, 계절, 연도 앞에는 전치사 in을 씁니다."
       ]
     ]
   ],
@@ -4775,6 +4997,14 @@
     [
       "초등학생들이 가장 살고 싶어 하는 동네 이름은?",
       "방학동"
+    ],
+    [
+      "사과가 웃으면 무엇이 될까?",
+      "풋사과"
+    ],
+    [
+      "펭귄이 다니는 고등학교는?",
+      "냉장고"
     ]
   ]
 }
